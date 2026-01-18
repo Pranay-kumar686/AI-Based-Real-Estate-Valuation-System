@@ -1,16 +1,7 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { Home, Calculator, BarChart3, TrendingUp, Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, Phone, MapPin } from 'lucide-react';
 
 const Footer = () => {
-  const navigation = [
-    { name: 'Home', href: '/', icon: Home },
-    { name: 'Property Valuation', href: '/valuation', icon: Calculator },
-    { name: 'CMA Analysis', href: '/cma', icon: BarChart3 },
-    { name: 'Market Insights', href: '/insights', icon: TrendingUp },
-  ];
-
-  const quickLinks = [];
 
   return (
     <footer className="bg-gray-900 text-white">

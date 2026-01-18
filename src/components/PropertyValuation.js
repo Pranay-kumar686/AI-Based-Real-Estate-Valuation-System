@@ -1,11 +1,9 @@
 import React, { useState } from 'react';
 import { Home, MapPin, Building, Heart, Calculator } from 'lucide-react';
 import { useProperty } from '../contexts/PropertyContext';
-import { useTheme } from '../contexts/ThemeContext';
 
 const PropertyValuation = () => {
   const { propertyData, updatePropertyData, isFormValid } = useProperty();
-  const { isDark } = useTheme();
   const [prediction, setPrediction] = useState(null);
   const [loading, setLoading] = useState(false);
 

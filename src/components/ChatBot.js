@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { MessageCircle, X, Send, Bot, User, ArrowRight } from 'lucide-react';
+import { X, Send, Bot, User, ArrowRight } from 'lucide-react';
 import { chatBotService } from '../services/chatBotService';
 import { useNavigate } from 'react-router-dom';
 

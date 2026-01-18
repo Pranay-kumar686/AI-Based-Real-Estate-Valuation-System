@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, TimeScale, Filler } from 'chart.js';
 import { Line } from 'react-chartjs-2';
-import { TrendingUp, TrendingDown, Shield, PieChart, Calendar, Lightbulb, BarChart3, Activity, Target, AlertTriangle, CheckCircle, Info, Clock, ArrowUp, ArrowDown, Minus, ThumbsUp, RefreshCw, Calculator } from 'lucide-react';
+import { TrendingUp, Shield, PieChart, Calendar, Lightbulb, BarChart3, Activity, Target, AlertTriangle, CheckCircle, Info, Clock, ArrowUp, ArrowDown, Minus, ThumbsUp, RefreshCw, Calculator } from 'lucide-react';
 import { useProperty } from '../contexts/PropertyContext';
 import 'chartjs-adapter-date-fns';
 
@@ -40,7 +40,6 @@ const PriceTrends = () => {
   const [progress, setProgress] = useState(0);
 
   const chartRef = useRef();
-  const accuracyChartRef = useRef();
   
   // Sync data from PropertyContext when component loads or context changes
   useEffect(() => {

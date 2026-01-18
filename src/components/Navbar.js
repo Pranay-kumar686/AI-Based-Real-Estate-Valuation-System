@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Home, Calculator, BarChart3, TrendingUp, Sun, Moon, LineChart } from 'lucide-react';
+import { Menu, X, Home, Calculator, BarChart3, TrendingUp, LineChart } from 'lucide-react';
 
 
 const Navbar = () => {

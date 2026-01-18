@@ -1,13 +1,11 @@
 import React, { useState, useRef } from 'react';
-import { BarChart3, TrendingUp, MapPin, Home, Calendar, DollarSign, Brain, Lightbulb, FileText, Target, TrendingDown } from 'lucide-react';
+import { BarChart3, TrendingUp, Home, Brain, Lightbulb, FileText, Target, TrendingDown } from 'lucide-react';
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
 import { useProperty } from '../contexts/PropertyContext';
-import { useTheme } from '../contexts/ThemeContext';
 
 const CMAAnalysis = () => {
   const { propertyData, updatePropertyData, isFormValid } = useProperty();
-  const { isDark } = useTheme();
   const [cmaReport, setCmaReport] = useState(null);
   const [loading, setLoading] = useState(false);
   const [activeTab, setActiveTab] = useState('overview');

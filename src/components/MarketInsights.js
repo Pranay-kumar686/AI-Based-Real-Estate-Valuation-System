@@ -3,11 +3,9 @@ import { Brain, Target, FileText, Calendar, TrendingUp, TrendingDown } from 'luc
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
 import { useProperty } from '../contexts/PropertyContext';
-import { useTheme } from '../contexts/ThemeContext';
 
 const GenAINarratives = () => {
   const { propertyData, updatePropertyData, isFormValid } = useProperty();
-  const { isDark } = useTheme();
   const [loading, setLoading] = useState(false);
   const [narrative, setNarrative] = useState(null);
   const reportRef = useRef(null);
