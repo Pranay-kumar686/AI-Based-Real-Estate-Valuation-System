@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate Price Trend Analysis</title>
+    
+    <!-- CSS Libraries -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <link href="css/price-trends.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-chart-line me-2"></i>
+                Real Estate Price Trends
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container-fluid py-4">
+        <!-- Property Input Section -->
+        <section id="property-input-section" class="mb-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="card shadow-lg border-0">
+                        <div class="card-header bg-gradient-primary text-white">
+                            <h3 class="card-title mb-0">
+                                <i class="fas fa-home me-2"></i>
+                                Property Details for Trend Analysis
+                            </h3>
+                        </div>
+                        <div class="card-body">
+                            <form id="property-form">
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label for="city" class="form-label">City *</label>
+                                        <select class="form-select" id="city" required>
+                                            <option value="">Select City</option>
+                                            <option value="Mumbai">Mumbai</option>
+                                            <option value="Delhi">Delhi</option>
+                                            <option value="Bangalore">Bangalore</option>
+                                            <option value="Hyderabad">Hyderabad</option>
+                                            <option value="Chennai">Chennai</option>
+                                            <option value="Pune">Pune</option>
+                                            <option value="Gurugram">Gurugram</option>
+                                            <option value="Noida">Noida</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label for="state" class="form-label">State</label>
+                                        <select class="form-select" id="state">
+                                            <option value="">Select State</option>
+                                            <option value="Maharashtra">Maharashtra</option>
+                                            <option value="Delhi">Delhi</option>
+                                            <option value="Karnataka">Karnataka</option>
+                                            <option value="Telangana">Telangana</option>
+                                            <option value="Tamil Nadu">Tamil Nadu</option>
+                                            <option value="Haryana">Haryana</option>
+                                            <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label for="bhk" class="form-label">BHK *</label>
+                                        <select class="form-select" id="bhk" required>
+                                            <option value="">Select BHK</option>
+                                            <option value="1">1 BHK</option>
+                                            <option value="2">2 BHK</option>
+                                            <option value="3">3 BHK</option>
+                                            <option value="4">4 BHK</option>
+                                            <option value="5">5+ BHK</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label for="sizeInSqft" class="form-label">Size (sq ft) *</label>
+                                        <input type="number" class="form-control" id="sizeInSqft" 
+                                               placeholder="e.g., 1200" min="200" max="10000" required>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label for="propertyType" class="form-label">Property Type</label>
+                                        <select class="form-select" id="propertyType">
+                                            <option value="apartment">Apartment</option>
+                                            <option value="house">House</option>
+                                            <option value="villa">Villa</option>
+                                            <option value="penthouse">Penthouse</option>
+                                            <option value="studio">Studio</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label for="locality" class="form-label">Locality</label>
+                                        <input type="text" class="form-control" id="locality" 
+                                               placeholder="e.g., Andheri West">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label for="predictionMonths" class="form-label">Forecast Horizon</label>
+                                        <select class="form-select" id="predictionMonths">
+                                            <option value="6">6 Months</option>
+                                            <option value="12" selected>12 Months</option>
+                                            <option value="18">18 Months</option>
+                                            <option value="24">24 Months</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label for="models" class="form-label">Analysis Models</label>
+                                        <select class="form-select" id="models">
+                                            <option value="sma">Quick (SMA)</option>
+                                            <option value="sma,regression" selected>Standard (SMA + Regression)</option>
+                                            <option value="sma,arima,regression">Advanced (SMA + ARIMA + Regression)</option>
+                                            <option value="sma,arima,sarima,regression">Comprehensive (All Models)</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4 mb-3 d-flex align-items-end">
+                                        <button type="submit" class="btn btn-primary btn-lg w-100" id="analyze-btn">
+                                            <i class="fas fa-chart-line me-2"></i>
+                                            Analyze Trends
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading Section -->
+        <section id="loading-section" class="d-none">
+            <div class="row justify-content-center">
+                <div class="col-md-6 text-center">
+                    <div class="card shadow-lg border-0">
+                        <div class="card-body p-5">
+                            <div class="spinner-border text-primary mb-3" role="status" style="width: 3rem; height: 3rem;">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <h4 class="text-primary">Analyzing Price Trends...</h4>
+                            <p class="text-muted">Processing multiple forecasting models</p>
+                            <div class="progress mt-3">
+                                <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                                     role="progressbar" style="width: 0%" id="progress-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results-section" class="d-none">
+            <!-- Summary Cards -->
+            <div class="row mb-4" id="summary-cards">
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="card bg-gradient-primary text-white border-0 shadow">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <h6 class="card-title text-uppercase">Current Trend</h6>
+                                    <h3 class="mb-0" id="current-trend">--</h3>
+                                </div>
+                                <div class="align-self-center">
+                                    <i class="fas fa-trending-up fa-2x opacity-75"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="card bg-gradient-success text-white border-0 shadow">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <h6 class="card-title text-uppercase">Price Direction</h6>
+                                    <h3 class="mb-0" id="price-direction">--</h3>
+                                </div>
+                                <div class="align-self-center">
+                                    <i class="fas fa-arrow-up fa-2x opacity-75"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="card bg-gradient-warning text-white border-0 shadow">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <h6 class="card-title text-uppercase">Risk Level</h6>
+                                    <h3 class="mb-0" id="risk-level">--</h3>
+                                </div>
+                                <div class="align-self-center">
+                                    <i class="fas fa-shield-alt fa-2x opacity-75"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="card bg-gradient-info text-white border-0 shadow">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <h6 class="card-title text-uppercase">Market Phase</h6>
+                                    <h3 class="mb-0" id="market-phase">--</h3>
+                                </div>
+                                <div class="align-self-center">
+                                    <i class="fas fa-chart-pie fa-2x opacity-75"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chart Section -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card shadow-lg border-0">
+                        <div class="card-header bg-white border-bottom-0">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h4 class="card-title mb-0">
+                                    <i class="fas fa-chart-line text-primary me-2"></i>
+                                    Price Trend Analysis
+                                </h4>
+                                <div class="btn-group" role="group">
+                                    <input type="radio" class="btn-check" name="chartType" id="line-chart" autocomplete="off" checked>
+                                    <label class="btn btn-outline-primary btn-sm" for="line-chart">Line Chart</label>
+                                    
+                                    <input type="radio" class="btn-check" name="chartType" id="area-chart" autocomplete="off">
+                                    <label class="btn btn-outline-primary btn-sm" for="area-chart">Area Chart</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="price-trend-chart" height="100"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Investment Recommendations -->
+            <div class="row mb-4">
+                <div class="col-lg-8 mb-4">
+                    <div class="card shadow-lg border-0">
+                        <div class="card-header bg-gradient-primary text-white">
+                            <h4 class="card-title mb-0">
+                                <i class="fas fa-lightbulb me-2"></i>
+                                Investment Recommendations
+                            </h4>
+                        </div>
+                        <div class="card-body">
+                            <div id="recommendations-list">
+                                <!-- Recommendations will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="card shadow-lg border-0">
+                        <div class="card-header bg-gradient-success text-white">
+                            <h4 class="card-title mb-0">
+                                <i class="fas fa-calendar-alt me-2"></i>
+                                Investment Timing
+                            </h4>
+                        </div>
+                        <div class="card-body">
+                            <div id="investment-timing">
+                                <!-- Investment timing will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Analysis -->
+            <div class="row mb-4">
+                <div class="col-lg-6 mb-4">
+                    <div class="card shadow-lg border-0">
+                        <div class="card-header bg-gradient-info text-white">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-chart-bar me-2"></i>
+                                Model Performance
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="model-accuracy-chart" height="120"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="card shadow-lg border-0">
+                        <div class="card-header bg-gradient-warning text-white">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-sync-alt me-2"></i>
+                                Seasonal Patterns
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="seasonal-analysis">
+                                <!-- Seasonal analysis will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Price Forecast Table -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card shadow-lg border-0">
+                        <div class="card-header bg-gradient-secondary text-white">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-table me-2"></i>
+                                Detailed Price Forecast
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-striped" id="forecast-table">
+                                    <thead class="table-dark">
+                                        <tr>
+                                            <th>Month</th>
+                                            <th>Date</th>
+                                            <th>Predicted Price (₹ Lakhs)</th>
+                                            <th>Confidence Range</th>
+                                            <th>Change %</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="forecast-table-body">
+                                        <!-- Forecast data will be populated here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Error Section -->
+        <section id="error-section" class="d-none">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="alert alert-danger shadow-lg" role="alert">
+                        <h4 class="alert-heading">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            Analysis Failed
+                        </h4>
+                        <p id="error-message">Unable to analyze price trends. Please try again.</p>
+                        <hr>
+                        <p class="mb-0">
+                            <button class="btn btn-outline-danger" onclick="resetForm()">
+                                Try Again
+                            </button>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2024 Real Estate Price Trend Analysis. Powered by Advanced AI Models.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.3.0/chart.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.4.0/axios.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="js/price-trends.js"></script>
+</body>
+</html>

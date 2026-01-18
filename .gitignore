@@ -1,0 +1,9 @@
+node_modules/
+build/
+dist/
+.env
+node_modules/
+build/
+dist/
+.env
+random_forest_model.joblib
